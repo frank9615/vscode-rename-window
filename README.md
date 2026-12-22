@@ -48,10 +48,7 @@ To see it in the Dock, right-click the VS Code icon.
 
 ### Without the mouse
 
-| | |
-|---|---|
-| macOS | <kbd>Ctrl</kbd>+<kbd>Cmd</kbd>+<kbd>N</kbd> |
-| Windows, Linux | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> |
+Press <kbd>Ctrl</kbd>+<kbd>Cmd</kbd>+<kbd>N</kbd> on macOS, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> on Windows and Linux.
 
 Or open the Command Palette and look for **Window: Rename This Window**.
 
