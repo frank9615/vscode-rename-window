@@ -1,7 +1,9 @@
 test/**
 dist/**
 media/**
+!media/icon.png
 node_modules/**
 .gitignore
 package-lock.json
 scripts/**
+.github/**

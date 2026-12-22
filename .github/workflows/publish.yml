@@ -1,0 +1,37 @@
+name: Publish
+
+# To release: npm version patch && git push --follow-tags
+# Started by hand from a branch, it only tests and builds.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # creates the GitHub release
+      id-token: write # signs in to the Marketplace, so there's no token to store
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm test
+      - run: npm run package
+
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+
+      - name: Publish to the Marketplace
+        if: github.ref_type == 'tag'
+        run: npx --yes @vscode/vsce@4 publish --oidc --skip-duplicate --packagePath rename-window.vsix
+
+      - name: Create the GitHub release
+        if: github.ref_type == 'tag'
+        run: gh release create "$GITHUB_REF_NAME" rename-window.vsix --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

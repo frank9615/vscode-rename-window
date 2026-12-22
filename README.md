@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/frank9615/vscode-rename-window/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/frank9615/vscode-rename-window"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/frank9615/vscode-rename-window"></a>
+  <a href="https://github.com/frank9615/vscode-rename-window/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/frank9615/vscode-rename-window"></a>
 </p>
 
 <p align="center">
@@ -100,7 +100,7 @@ The whole extension is [one short file](src/extension.js) with no runtime depend
 npm install
 npm test          # unit tests, instant
 npm run e2e       # real VS Code in a headless browser, downloads about 600 MB the first time
-npm run package   # builds dist/rename-window.vsix
+npm run package   # builds rename-window.vsix
 npm run media     # retakes the screenshots in this README (needs ffmpeg)
 ```
 
