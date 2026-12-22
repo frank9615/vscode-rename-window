@@ -1,0 +1,82 @@
+{
+  "name": "rename-window",
+  "displayName": "Rename Window",
+  "description": "Rename any VS Code window. Give each one its own name in the Dock, taskbar, Mission Control and title bar, even with no folder open.",
+  "version": "1.0.0",
+  "publisher": "frank9615",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frank9615/vscode-rename-window.git"
+  },
+  "bugs": {
+    "url": "https://github.com/frank9615/vscode-rename-window/issues"
+  },
+  "homepage": "https://github.com/frank9615/vscode-rename-window#readme",
+  "keywords": [
+    "rename window",
+    "window title",
+    "window name",
+    "custom title",
+    "title bar",
+    "dock",
+    "taskbar",
+    "mission control",
+    "multiple windows",
+    "empty window"
+  ],
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "renameWindow.rename",
+        "title": "Rename This Window",
+        "category": "Window"
+      },
+      {
+        "command": "renameWindow.clear",
+        "title": "Clear Window Name",
+        "category": "Window",
+        "enablement": "renameWindow.name"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "renameWindow.rename",
+        "key": "ctrl+alt+shift+n",
+        "mac": "ctrl+cmd+n"
+      }
+    ],
+    "configurationDefaults": {
+      "window.title": "${windowName}${separator}${activeEditorShort}${separator}${rootName}${separator}${folderLocation}${separator}${profileName}"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "e2e": "node test/e2e.mjs",
+    "media": "node scripts/media.mjs",
+    "package": "npx --yes @vscode/vsce@3 package -o dist/rename-window.vsix"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

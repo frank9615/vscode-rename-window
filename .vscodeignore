@@ -1,0 +1,7 @@
+test/**
+dist/**
+media/**
+node_modules/**
+.gitignore
+package-lock.json
+scripts/**
