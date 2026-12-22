@@ -2,7 +2,7 @@
   "name": "rename-window",
   "displayName": "Rename Window",
   "description": "Rename any VS Code window. Give each one its own name in the Dock, taskbar, Mission Control and title bar, even with no folder open.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "frank9615",
   "icon": "media/icon.png",
   "galleryBanner": {

@@ -21,12 +21,13 @@ VS Code names a window after its folder and the active editor. If a window has n
 
 ## Install
 
-It's not on the Marketplace yet. Grab the `.vsix` from the [latest release](https://github.com/frank9615/vscode-rename-window/releases/latest), or:
+Search for **Rename Window** in the Extensions view, or run:
 
 ```sh
-curl -LO https://github.com/frank9615/vscode-rename-window/releases/latest/download/rename-window.vsix
-code --install-extension rename-window.vsix
+code --install-extension frank9615.rename-window
 ```
+
+It's also [on the Marketplace](https://marketplace.visualstudio.com/items?itemName=frank9615.rename-window), and every [release](https://github.com/frank9615/vscode-rename-window/releases/latest) comes with the `.vsix`.
 
 Needs VS Code 1.95 or newer.
 
